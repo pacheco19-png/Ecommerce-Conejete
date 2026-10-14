@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+   
+  <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CONEJETE Global</title>
+    <!-- Enlace al archivo CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- HEADER / NAVEGACIÓN -->
+    <header class="site-header">
+        <div class="logo-container">
+            <span class="logo-icon"><img src="IMAGENES/LogoEmpresa.png" alt="" width="150"></span>
+            <div class="logo-text">
+               
+            </div>
+        </div>
+        <nav class="main-nav">
+            <a href="#" class="nav-link active" data-target="inicio">INICIO</a>
+            <a href="#" class="nav-link" data-target="hombres">HOMBRES</a>
+            <a href="#" class="nav-link" data-target="mujeres">MUJERES</a>
+            <a href="#" class="nav-link" data-target="kids">KIDS</a>
+            <a href="#" class="nav-link" data-target="descuentos">DESCUENTOS</a>
+        </nav>
+        <div class="header-icons">
+            <a href="#">🔍 Búsqueda</a>
+            <a href="#">🛒</a>
+        </div>
+    </header>
+
+    <!-- CONTENIDO DE LAS PESTAÑAS (VIEWS) -->
+
+    <!-- VISTA: INICIO -->
+    <section id="inicio" class="view-section active-view">
+        <!-- Banner Principal -->
+        <div class="hero-banner">
+            <div class="hero-badges"><span>🧦</span><span>🧦</span></div>
+            <h1>CALCETINES PARA CADA ESTILO</h1>
+            <p>Encuentra tu par favorito</p>
+            <button class="btn-primary" onclick="cambiarVista('hombres')">VER COLECCIÓN</button>
+        </div>
+
+        <!-- Marcas fijas (Adidas, Alo, Nike) tal como la imagen -->
+        <div class="brands-section">
+            <div >
+                <div class="brand-img placeholder-box"><img src="IMAGENES/ADIDAS.PNG" alt="" width="250"></div>
+                <span>Adidas</span>
+            </div>
+            <div >
+                <div class="brand-img placeholder-box"><img src="IMAGENES/ALO.PNG" alt="" width="200"></div>
+                <span>Alo</span>
+            </div>
+            <div >
+                <div class="brand-img placeholder-box"><img src="IMAGENES/NIKE.PNG" alt="" width="200"></div>
+                <span>Nike</span>
+            </div>
+        </div>
+
+        <!-- Descripción de calidad -->
+        <div class="info-section">
+            <h2>SUAVIDAD, CALIDAD Y COMODIDAD EN CADA PASO.</h2>
+            <p>Elaboradas con materiales seleccionados como algodón suave y fibras resistentes para brindarte un ajuste cómodo, excelente resistencia y una sensación agradable durante todo el día.</p>
+        </div>
+
+        <!-- Carrusel con Flechas en "EXPLORA NUESTRAS COLECCIONES" -->
+        <div class="carousel-container-wrapper">
+            <h2>EXPLORA NUESTRAS COLECCIONES</h2>
+            <div class="carousel-container">
+                <button class="carousel-btn prev-btn" id="prevSlide">&#10094;</button>
+                <div class="carousel-track" id="carouselTrack">
+                    <div class="carousel-item"><div class="placeholder-card"></div><span>Calcetas deportivas ♡</span></div>
+                    <div class="carousel-item"><div class="placeholder-card"></div><span>Calcetas deportivas ♡</span></div>
+                    <div class="carousel-item"><div class="placeholder-card"></div><span>Calcetas deportivas ♡</span></div>
+                    <div class="carousel-item"><div class="placeholder-card"></div><span>Calcetas deportivas ♡</span></div>
+                    <div class="carousel-item"><div class="placeholder-card"></div><span>Calcetas deportivas ♡</span></div>
+                </div>
+                <button class="carousel-btn next-btn" id="nextSlide">&#10095;</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- VISTA: HOMBRES -->
+    <section id="hombres" class="view-section">
+        <div class="category-hero">
+            <div class="category-hero-text">
+                <small>HOMBRES</small>
+                <h2>Calcetines para hombre</h2>
+                <p>Diseños cómodos y resistentes para el trabajo, deporte y día a día.</p>
+            </div>
+            <div class="category-hero-banner placeholder-box">Ver ofertas</div>
+        </div>
+
+        <div class="filter-bar">
+            <span>Comprar por categoría</span>
+            <div class="filter-buttons">
+                <button class="filter-btn active">Todos</button>
+                <button class="filter-btn">Casuales</button>
+                <button class="filter-btn">Deportivos</button>
+                <button class="filter-btn">Estampados</button>
+            </div>
+        </div>
+
+        <div class="products-grid">
+            <div class="product-card">
+                <div class="product-img placeholder-card"><span class="fav-icon">♡</span></div>
+                <h4>Negros clásicos <></h4>
+                <p class="prod-desc">Calidad y comodidad</p>
+                <div class="product-footer">
+                    <span class="price">$79</span>
+                    <button class="btn-add">Agregar</button>
+                </div>
+            </div>
+            <div class="product-card">
+                <div class="product-img placeholder-card"><span class="fav-icon">♡</span></div>
+                <h4>Rayas deportivas</h4>
+                <p class="prod-desc">Calidad y comodidad</p>
+                <div class="product-footer">
+                    <span class="price">$89</span>
+                    <button class="btn-add">Agregar</button>
+                </div>
+            </div>
+            <div class="product-card">
+                <div class="product-img placeholder-card"><span class="fav-icon">♡</span></div>
+                <h4>Gris casual</h4>
+                <p class="prod-desc">Calidad y comodidad</p>
+                <div class="product-footer">
+                    <span class="price">$79</span>
+                    <button class="btn-add">Agregar</button>
+                </div>
+            </div>
+            <div class="product-card">
+                <div class="product-img placeholder-card"><span class="fav-icon">♡</span></div>
+                <h4>Azul marino</h4>
+                <p class="prod-desc">Calidad y comodidad</p>
+                <div class="product-footer">
+                    <span class="price">$89</span>
+                    <button class="btn-add">Agregar</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- VISTA: MUJERES -->
+    <section id="mujeres" class="view-section">
+        <div class="category-hero">
+            <div class="category-hero-text">
+                <small>MUJER</small>
+                <h2>Calcetines para mujer</h2>
+                <p>Diseños que combinan comodidad, estilo y variedad para cada ocasión.</p>
+            </div>
+            <div class="category-hero-banner placeholder-box">Ver ofertas</div>
+        </div>
+
+        <div class="filter-bar">
+            <span>Comprar por categoría</span>
+            <div class="filter-buttons">
+                <button class="filter-btn active">Todos</button>
+                <button class="filter-btn">Casuales</button>
+                <button class="filter-btn">Deportivos</button>
+                <button class="filter-btn">Estampados</button>
+            </div>
+        </div>
+
+        <div class="products-grid">
+            <div class="product-card">
+                <div class="product-img placeholder-card"><span class="fav-icon">♡</span></div>
+                <h4>Corazones rosa</h4>
+                <p class="prod-desc">Calidad y comodidad</p>
+                <div class="product-footer">
+                    <span class="price">$89</span>
+                    <button class="btn-add">Agregar</button>
+                </div>
+            </div>
+            <div class="product-card">
+                <div class="product-img placeholder-card"><span class="fav-icon">♡</span></div>
+                <h4>Flores lila</h4>
+                <p class="prod-desc">Calidad y comodidad</p>
+                <div class="product-footer">
+                    <span class="price">$99</span>
+                    <button class="btn-add">Agregar</button>
+                </div>
+            </div>
+            <div class="product-card">
+                <div class="product-img placeholder-card"><span class="fav-icon">♡</span></div>
+                <h4>Rayas clásicas</h4>
+                <p class="prod-desc">Calidad y comodidad</p>
+                <div class="product-footer">
+                    <span class="price">$79</span>
+                    <button class="btn-add">Agregar</button>
+                </div>
+            </div>
+            <div class="product-card">
+                <div class="product-img placeholder-card"><span class="fav-icon">♡</span></div>
+                <h4>Básicos blancos</h4>
+                <p class="prod-desc">Calidad y comodidad</p>
+                <div class="product-footer">
+                    <span class="price">$69</span>
+                    <button class="btn-add">Agregar</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- VISTA: KIDS -->
+    <section id="kids" class="view-section">
+        <div class="category-hero">
+            <div class="category-hero-text">
+                <small>KIDS</small>
+                <h2>Calcetines para Kids</h2>
+                <p>Colores y personajes divertidos para acompañar cada aventura.</p>
+            </div>
+            <div class="category-hero-banner placeholder-box">Ver ofertas</div>
+        </div>
+
+        <div class="filter-bar">
+            <span>Comprar por categoría</span>
+            <div class="filter-buttons">
+                <button class="filter-btn active">Todos</button>
+                <button class="filter-btn">Casuales</button>
+                <button class="filter-btn">Deportivos</button>
+                <button class="filter-btn">Estampados</button>
+            </div>
+        </div>
+
+        <div class="products-grid">
+            <div class="product-card">
+                <div class="product-img placeholder-card"><span class="fav-icon">♡</span></div>
+                <h4>Dinosaurios</h4>
+                <p class="prod-desc">Calidad y comodidad</p>
+                <div class="product-footer">
+                    <span class="price">$79</span>
+                    <button class="btn-add">Agregar</button>
+                </div>
+            </div>
+            <div class="product-card">
+                <div class="product-img placeholder-card"><span class="fav-icon">♡</span></div>
+                <h4>Estrellas</h4>
+                <p class="prod-desc">Calidad y comodidad</p>
+                <div class="product-footer">
+                    <span class="price">$69</span>
+                    <button class="btn-add">Agregar</button>
+                </div>
+            </div>
+            <div class="product-card">
+                <div class="product-img placeholder-card"><span class="fav-icon">♡</span></div>
+                <h4>Animalitos</h4>
+                <p class="prod-desc">Calidad y comodidad</p>
+                <div class="product-footer">
+                    <span class="price">$89</span>
+                    <button class="btn-add">Agregar</button>
+                </div>
+            </div>
+            <div class="product-card">
+                <div class="product-img placeholder-card"><span class="fav-icon">♡</span></div>
+                <h4>Arcoíris</h4>
+                <p class="prod-desc">Calidad y comodidad</p>
+                <div class="product-footer">
+                    <span class="price">$79</span>
+                    <button class="btn-add">Agregar</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- VISTA: DESCUENTOS -->
+    <section id="descuentos" class="view-section">
+        <div class="category-hero">
+            <div class="category-hero-text">
+                <small>OFERTAS ESPECIALES</small>
+                <h2>Descuentos Exclusivos</h2>
+                <p>Aprovecha rebajas increíbles por tiempo limitado.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Enlace al archivo JavaScript -->
+    <script src="script.js"></script>
+</head>
+
+
+
+
+
+</html>
