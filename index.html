@@ -1,10 +1,9 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-   
-  <meta charset="UTF-8">
+    <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CONEJETE Global</title>
+    <title>CONEJETE GLOBAL</title>
     <!-- Enlace al archivo CSS -->
     <link rel="stylesheet" href="style.css">
 </head>
@@ -12,14 +11,15 @@
 
     <!-- HEADER / NAVEGACIÓN -->
     <header class="site-header">
-        <div class="logo-container">
-            <span class="logo-icon"><img src="IMAGENES/LogoEmpresa.png" alt="" width="150"></span>
+        <div class="logo-container" onclick="cambiarVista('inicio')" style="cursor: pointer;">
+            <span class="logo-icon"></span>
             <div class="logo-text">
-               
+                <strong><img src="IMAGENES/LogoEmpresa.png" alt="" width="175"></strong>
+                <small></small>
             </div>
         </div>
         <nav class="main-nav">
-            <a href="#" class="nav-link active" data-target="inicio">INICIO</a>
+            <a href="#" class="nav-link" data-target="tendencia">TENDENCIA</a>
             <a href="#" class="nav-link" data-target="hombres">HOMBRES</a>
             <a href="#" class="nav-link" data-target="mujeres">MUJERES</a>
             <a href="#" class="nav-link" data-target="kids">KIDS</a>
@@ -43,18 +43,18 @@
             <button class="btn-primary" onclick="cambiarVista('hombres')">VER COLECCIÓN</button>
         </div>
 
-        <!-- Marcas fijas (Adidas, Alo, Nike) tal como la imagen -->
+        <!-- Marcas fijas (Adidas, Alo, Nike) -->
         <div class="brands-section">
-            <div >
-                <div class="brand-img placeholder-box"><img src="IMAGENES/ADIDAS.PNG" alt="" width="250"></div>
+            <div class="brand-card">
+                <div class="brand-img placeholder-box"><img src="IMAGENES/ADIDAS.PNG" width="250" alt=""></div>
                 <span>Adidas</span>
             </div>
-            <div >
-                <div class="brand-img placeholder-box"><img src="IMAGENES/ALO.PNG" alt="" width="200"></div>
+            <div class="brand-card">
+                <div class="brand-img placeholder-box"><img src="IMAGENES/ALO.PNG" width="200" alt=""></div>
                 <span>Alo</span>
             </div>
-            <div >
-                <div class="brand-img placeholder-box"><img src="IMAGENES/NIKE.PNG" alt="" width="200"></div>
+            <div class="brand-card">
+                <div class="brand-img placeholder-box"><img src="IMAGENES/NIKE.PNG" width="200" alt=""></div>   
                 <span>Nike</span>
             </div>
         </div>
@@ -71,13 +71,59 @@
             <div class="carousel-container">
                 <button class="carousel-btn prev-btn" id="prevSlide">&#10094;</button>
                 <div class="carousel-track" id="carouselTrack">
-                    <div class="carousel-item"><div class="placeholder-card"></div><span>Calcetas deportivas ♡</span></div>
-                    <div class="carousel-item"><div class="placeholder-card"></div><span>Calcetas deportivas ♡</span></div>
-                    <div class="carousel-item"><div class="placeholder-card"></div><span>Calcetas deportivas ♡</span></div>
-                    <div class="carousel-item"><div class="placeholder-card"></div><span>Calcetas deportivas ♡</span></div>
-                    <div class="carousel-item"><div class="placeholder-card"></div><span>Calcetas deportivas ♡</span></div>
+                    <div class="carousel-item"><div class="placeholder-card"></div><span>calcetas deportivas ♡</span></div>
+                    <div class="carousel-item"><div class="placeholder-card"></div><span>calcetas deportivas ♡</span></div>
+                    <div class="carousel-item"><div class="placeholder-card"></div><span>calcetas deportivas ♡</span></div>
+                    <div class="carousel-item"><div class="placeholder-card"></div><span>calcetas deportivas ♡</span></div>
+                    <div class="carousel-item"><div class="placeholder-card"></div><span>calcetas deportivas ♡</span></div>
                 </div>
                 <button class="carousel-btn next-btn" id="nextSlide">&#10095;</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- VISTA: TENDENCIA -->
+    <section id="tendencia" class="view-section">
+        <div class="section-card-container">
+            <h2 class="section-title-large">TENDENCIA: LO MÁS BUSCADO</h2>
+            <div class="products-grid">
+                <div class="product-card">
+                    <div class="product-img placeholder-card">
+                        <span>[ Sudadera Lila ]</span>
+                        <span class="badge-trending">TRENDING</span>
+                    </div>
+                    <h4>CALCETINES FLORIADOPON</h4>
+                    <div class="product-footer">
+                        <span class="price">MXN $125</span>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-img placeholder-card">
+                        <span>[ Chamarra Impermeable ]</span>
+                    </div>
+                    <h4>CALCETINES COCARDO</h4>
+                    <div class="product-footer">
+                        <span class="price">MXN $45</span>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-img placeholder-card">
+                        <span>[ Pantalón Deportivo ]</span>
+                    </div>
+                    <h4>CALCETINES SAHUR</h4>
+                    <div class="product-footer">
+                        <span class="price">MXN $75</span>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-img placeholder-card">
+                        <span>[ Calcetines de Diseño ]</span>
+                    </div>
+                    <h4>CALCETINES DE DISEÑO</h4>
+                    <div class="product-footer">
+                        <span class="price">MXN $25</span>
+                    </div>
+                </div>
             </div>
         </div>
     </section>
@@ -106,7 +152,7 @@
         <div class="products-grid">
             <div class="product-card">
                 <div class="product-img placeholder-card"><span class="fav-icon">♡</span></div>
-                <h4>Negros clásicos <></h4>
+                <h4>Negros clásicos</h4>
                 <p class="prod-desc">Calidad y comodidad</p>
                 <div class="product-footer">
                     <span class="price">$79</span>
@@ -267,21 +313,57 @@
 
     <!-- VISTA: DESCUENTOS -->
     <section id="descuentos" class="view-section">
-        <div class="category-hero">
-            <div class="category-hero-text">
-                <small>OFERTAS ESPECIALES</small>
-                <h2>Descuentos Exclusivos</h2>
-                <p>Aprovecha rebajas increíbles por tiempo limitado.</p>
+        <div class="section-card-container">
+            <div class="section-header-flex">
+                <h2 class="section-title-large">DESCUENTOS</h2>
+                <div class="badge-discount-hero">HASTA 50% OFF</div>
+            </div>
+            <div class="products-grid">
+                <div class="product-card">
+                    <div class="product-img placeholder-card">
+                        <span>[ calcetines rancho ]</span>
+                    </div>
+                    <h4>CALCETINES RANCHO</h4>
+                    <div class="price-box">
+                        <span class="old-price">Antes: MXN $90</span>
+                        <span class="discount-price">Ahora: MXN $45 (50% Dto.)</span>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-img placeholder-card">
+                        <span>[ Calcetines urbanos ]</span>
+                    </div>
+                    <h4>CALCETINES URBANOS</h4>
+                    <div class="price-box">
+                        <span class="old-price">Antes: MXN $132</span>
+                        <span class="discount-price">Ahora: MXN $78 (30% Dto.)</span>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-img placeholder-card">
+                        <span>[ Calcetines patas de pollo ]</span>
+                    </div>
+                    <h4>CALCETINES PATAS DE POLLO</h4>
+                    <div class="price-box">
+                        <span class="old-price">Antes: MXN $125</span>
+                        <span class="discount-price">Ahora: MXN $73 (30% Dto.)</span>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-img placeholder-card">
+                        <span>[ Calcetines pinpon ]</span>
+                    </div>
+                    <h4>CALCETINES PINPON</h4>
+                    <div class="price-box">
+                        <span class="old-price">Antes: MXN $299</span>
+                        <span class="discount-price">Ahora: MXN $82 (30% Dto.)</span>
+                    </div>
+                </div>
             </div>
         </div>
     </section>
 
     <!-- Enlace al archivo JavaScript -->
     <script src="script.js"></script>
-</head>
-
-
-
-
-
+</body>
 </html>
