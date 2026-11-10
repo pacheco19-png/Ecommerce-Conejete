@@ -14,11 +14,12 @@
         <div class="logo-container" onclick="cambiarVista('inicio')" style="cursor: pointer;">
             <span class="logo-icon"></span>
             <div class="logo-text">
-                <strong><img src="IMAGENES/LogoEmpresa.png" alt="" width="175"></strong>
+                <strong><img src="IMAGENES/LogoEmpresa.png" alt="Conejete Global" width="175"></strong>
                 <small></small>
             </div>
         </div>
         <nav class="main-nav">
+            <a href="#" class="nav-link" data-target="inicio">INICIO</a>
             <a href="#" class="nav-link" data-target="tendencia">TENDENCIA</a>
             <a href="#" class="nav-link" data-target="hombres">HOMBRES</a>
             <a href="#" class="nav-link" data-target="mujeres">MUJERES</a>
@@ -35,7 +36,6 @@
 
     <!-- VISTA: INICIO -->
     <section id="inicio" class="view-section active-view">
-        <!-- Banner Principal -->
         <div class="hero-banner">
             <div class="hero-badges"><span>🧦</span><span>🧦</span></div>
             <h1>CALCETINES PARA CADA ESTILO</h1>
@@ -43,7 +43,6 @@
             <button class="btn-primary" onclick="cambiarVista('hombres')">VER COLECCIÓN</button>
         </div>
 
-        <!-- Marcas fijas (Adidas, Alo, Nike) -->
         <div class="brands-section">
             <div class="brand-card">
                 <div class="brand-img placeholder-box"><img src="IMAGENES/ADIDAS.PNG" width="250" alt=""></div>
@@ -59,25 +58,21 @@
             </div>
         </div>
 
-        <!-- Descripción de calidad -->
         <div class="info-section">
             <h2>SUAVIDAD, CALIDAD Y COMODIDAD EN CADA PASO.</h2>
             <p>Elaboradas con materiales seleccionados como algodón suave y fibras resistentes para brindarte un ajuste cómodo, excelente resistencia y una sensación agradable durante todo el día.</p>
         </div>
 
-        <!-- Carrusel con Flechas en "EXPLORA NUESTRAS COLECCIONES" -->
         <div class="carousel-container-wrapper">
             <h2>EXPLORA NUESTRAS COLECCIONES</h2>
             <div class="carousel-container">
-                <button class="carousel-btn prev-btn" id="prevSlide">&#10094;</button>
-                <div class="carousel-track" id="carouselTrack">
-                    <div class="carousel-item"><div class=></div><span><img src="IMAGENES/C2.PNG" alt=""></span></div>
-                    <div class="carousel-item"><div class=></div><span><img src="IMAGENES/67.PNG" width="200" alt=""></span></div>
-                    <div class="carousel-item"><div class=></div><span><img src="IMAGENES/Calcetas de pollo.PNG" width="200" alt=""></span></div>
-                    <div class="carousel-item"><div class=></div><span><img src="IMAGENES/Calcetasnegrocaballero" width="200" alt=""></span></div>
-                    <div class="carousel-item"><div class=></div><span><img src="IMAGENES/CAL4.PNG" width="200" alt=""></span></div>
+                
+                    <div class="carousel-item" onclick="seleccionarProducto('Calcetines Colección 2', 89, 'IMAGENES/C2.PNG')"><span><img src="IMAGENES/C2.PNG" alt=""></span></div>
+                    <div class="carousel-item" onclick="seleccionarProducto('Calcetines Diseño 67', 99, 'IMAGENES/67.PNG')"><span><img src="IMAGENES/67.PNG" width="200" alt=""></span></div>
+                    <div class="carousel-item" onclick="seleccionarProducto('Calcetas de Pollo', 89, 'IMAGENES/Calcetas de pollo.PNG')"><span><img src="IMAGENES/Calcetas de pollo.PNG" width="200" alt=""></span></div>
+                    <div class="carousel-item" onclick="seleccionarProducto('Calcetas Negro Caballero', 79, 'IMAGENES/CAL4.PNG')"><span><img src="IMAGENES/CAL4.PNG" width="200" alt=""></span></div>
                 </div>
-                <button class="carousel-btn next-btn" id="nextSlide">&#10095;</button>
+            
             </div>
         </div>
     </section>
@@ -87,9 +82,9 @@
         <div class="section-card-container">
             <h2 class="section-title-large">TENDENCIA: LO MÁS BUSCADO</h2>
             <div class="products-grid">
-                <div class="product-card">
+                <div class="product-card" onclick="seleccionarProducto('CALCETINES SNOOPY', 125, 'IMAGENES/esnupi.PNG')">
                     <div class="product-img placeholder-card">
-                        <span> <img src="IMAGENES/esnupi.PNG" width="350" alt=""> </span>
+                        <span><img src="IMAGENES/esnupi.PNG" width="350" alt=""></span>
                         <span class="badge-trending">TRENDING</span>
                     </div>
                     <h4>CALCETINES SNOOPY</h4>
@@ -97,8 +92,8 @@
                         <span class="price">MXN $125</span>
                     </div>
                 </div>
-                <div class="product-card">
-                    <div class=>
+                <div class="product-card" onclick="seleccionarProducto('CALCETINES COCARDO', 45, 'IMAGENES/waajugiñiaa.PNG')">
+                    <div class="product-img placeholder-card">
                         <span><img src="IMAGENES/waajugiñiaa.PNG" width="280" alt=""></span>
                     </div>
                     <h4>CALCETINES COCARDO</h4>
@@ -106,8 +101,8 @@
                         <span class="price">MXN $45</span>
                     </div>
                 </div>
-                <div class="product-card">
-                    <div class=>
+                <div class="product-card" onclick="seleccionarProducto('CALCETINES SAHUR', 75, 'IMAGENES/monito')">
+                    <div class="product-img placeholder-card">
                         <span><img src="IMAGENES/monito" width="250" alt=""></span>
                     </div>
                     <h4>CALCETINES SAHUR</h4>
@@ -115,8 +110,8 @@
                         <span class="price">MXN $75</span>
                     </div>
                 </div>
-                <div class="product-card">
-                    <div class=>
+                <div class="product-card" onclick="seleccionarProducto('CALCETINES DE DISEÑO', 25, 'IMAGENES/67.PNG')">
+                    <div class="product-img placeholder-card">
                         <span><img src="IMAGENES/67.PNG" width="400" alt=""></span>
                     </div>
                     <h4>CALCETINES DE DISEÑO</h4>
@@ -150,8 +145,8 @@
         </div>
 
         <div class="products-grid">
-            <div class="product-card">
-                <div class=><img src="IMAGENES/ADIDAS.PNG" width="290" alt=""><span class="fav-icon">♡</span></div>
+            <div class="product-card" onclick="seleccionarProducto('Negros clásicos', 79, 'IMAGENES/ADIDAS.PNG')">
+                <div class="product-img placeholder-card"><img src="IMAGENES/ADIDAS.PNG" width="290" alt=""><span class="fav-icon">♡</span></div>
                 <h4>Negros clásicos</h4>
                 <p class="prod-desc">Calidad y comodidad</p>
                 <div class="product-footer">
@@ -159,8 +154,8 @@
                     <button class="btn-add">Agregar</button>
                 </div>
             </div>
-            <div class="product-card">
-                <div class=><img src="IMAGENES/CAL4.PNG" width="290" alt=""><span class="fav-icon">♡</span></div>
+            <div class="product-card" onclick="seleccionarProducto('Rayas deportivas', 89, 'IMAGENES/CAL4.PNG')">
+                <div class="product-img placeholder-card"><img src="IMAGENES/CAL4.PNG" width="290" alt=""><span class="fav-icon">♡</span></div>
                 <h4>Rayas deportivas</h4>
                 <p class="prod-desc">Calidad y comodidad</p>
                 <div class="product-footer">
@@ -168,8 +163,8 @@
                     <button class="btn-add">Agregar</button>
                 </div>
             </div>
-            <div class="product-card">
-                <div class=><img src="IMAGENES/CAL5.PNG" width="290" alt=""><span class="fav-icon">♡</span></div>
+            <div class="product-card" onclick="seleccionarProducto('Gris casual', 79, 'IMAGENES/CAL5.PNG')">
+                <div class="product-img placeholder-card"><img src="IMAGENES/CAL5.PNG" width="290" alt=""><span class="fav-icon">♡</span></div>
                 <h4>Gris casual</h4>
                 <p class="prod-desc">Calidad y comodidad</p>
                 <div class="product-footer">
@@ -177,8 +172,8 @@
                     <button class="btn-add">Agregar</button>
                 </div>
             </div>
-            <div class="product-card">
-                <div class=><img src="IMAGENES/azules.PNG" width="200" alt=""><span class="fav-icon">♡</span></div>
+            <div class="product-card" onclick="seleccionarProducto('Azul marino', 89, 'IMAGENES/azules.PNG')">
+                <div class="product-img placeholder-card"><img src="IMAGENES/azules.PNG" width="200" alt=""><span class="fav-icon">♡</span></div>
                 <h4>Azul marino</h4>
                 <p class="prod-desc">Calidad y comodidad</p>
                 <div class="product-footer">
@@ -211,8 +206,8 @@
         </div>
 
         <div class="products-grid">
-            <div class="product-card">
-                <div class=><img src="IMAGENES/ROSA.PNG" width="200" alt=""><span class="fav-icon">♡</span></div>
+            <div class="product-card" onclick="seleccionarProducto('Corazones rosa', 89, 'IMAGENES/ROSA.PNG')">
+                <div class="product-img placeholder-card"><img src="IMAGENES/ROSA.PNG" width="200" alt=""><span class="fav-icon">♡</span></div>
                 <h4>Corazones rosa</h4>
                 <p class="prod-desc">Calidad y comodidad</p>
                 <div class="product-footer">
@@ -220,8 +215,8 @@
                     <button class="btn-add">Agregar</button>
                 </div>
             </div>
-            <div class="product-card">
-                <div class=><img src="IMAGENES/LILA.PNG" width="300" alt=""><span class="fav-icon">♡</span></div>
+            <div class="product-card" onclick="seleccionarProducto('Flores lila', 99, 'IMAGENES/LILA.PNG')">
+                <div class="product-img placeholder-card"><img src="IMAGENES/LILA.PNG" width="300" alt=""><span class="fav-icon">♡</span></div>
                 <h4>Flores lila</h4>
                 <p class="prod-desc">Calidad y comodidad</p>
                 <div class="product-footer">
@@ -229,8 +224,8 @@
                     <button class="btn-add">Agregar</button>
                 </div>
             </div>
-            <div class="product-card">
-                <div class=><img src="IMAGENES/rayas.PNG" width="240" alt=""><span class="fav-icon">♡</span></div>
+            <div class="product-card" onclick="seleccionarProducto('Rayas clásicas', 79, 'IMAGENES/rayas.PNG')">
+                <div class="product-img placeholder-card"><img src="IMAGENES/rayas.PNG" width="240" alt=""><span class="fav-icon">♡</span></div>
                 <h4>Rayas clásicas</h4>
                 <p class="prod-desc">Calidad y comodidad</p>
                 <div class="product-footer">
@@ -238,8 +233,8 @@
                     <button class="btn-add">Agregar</button>
                 </div>
             </div>
-            <div class="product-card">
-                <div class=><img src="IMAGENES/BLANCOS.PNG" width="300" alt=""><span class="fav-icon">♡</span></div>
+            <div class="product-card" onclick="seleccionarProducto('Básicos blancos', 69, 'IMAGENES/BLANCOS.PNG')">
+                <div class="product-img placeholder-card"><img src="IMAGENES/BLANCOS.PNG" width="300" alt=""><span class="fav-icon">♡</span></div>
                 <h4>Básicos blancos</h4>
                 <p class="prod-desc">Calidad y comodidad</p>
                 <div class="product-footer">
@@ -272,8 +267,8 @@
         </div>
 
         <div class="products-grid">
-            <div class="product-card">
-                <div class=><img src="IMAGENES/DINO.PNG" width="200" alt=""><span class="fav-icon">♡</span></div>
+            <div class="product-card" onclick="seleccionarProducto('Dinosaurios', 79, 'IMAGENES/DINO.PNG')">
+                <div class="product-img placeholder-card"><img src="IMAGENES/DINO.PNG" width="200" alt=""><span class="fav-icon">♡</span></div>
                 <h4>Dinosaurios</h4>
                 <p class="prod-desc">Calidad y comodidad</p>
                 <div class="product-footer">
@@ -281,8 +276,8 @@
                     <button class="btn-add">Agregar</button>
                 </div>
             </div>
-            <div class="product-card">
-                <div class=><img src="IMAGENES/ESTRELLAS.PNG" width="310" alt=""><span class="fav-icon">♡</span></div>
+            <div class="product-card" onclick="seleccionarProducto('Estrellas', 69, 'IMAGENES/ESTRELLAS.PNG')">
+                <div class="product-img placeholder-card"><img src="IMAGENES/ESTRELLAS.PNG" width="310" alt=""><span class="fav-icon">♡</span></div>
                 <h4>Estrellas</h4>
                 <p class="prod-desc">Calidad y comodidad</p>
                 <div class="product-footer">
@@ -290,8 +285,8 @@
                     <button class="btn-add">Agregar</button>
                 </div>
             </div>
-            <div class="product-card">
-                <div class=><img src="IMAGENES/Animalitos.PNG" width="200" alt=""><span class="fav-icon">♡</span></div>
+            <div class="product-card" onclick="seleccionarProducto('Animalitos', 89, 'IMAGENES/Animalitos.PNG')">
+                <div class="product-img placeholder-card"><img src="IMAGENES/Animalitos.PNG" width="200" alt=""><span class="fav-icon">♡</span></div>
                 <h4>Animalitos</h4>
                 <p class="prod-desc">Calidad y comodidad</p>
                 <div class="product-footer">
@@ -299,8 +294,8 @@
                     <button class="btn-add">Agregar</button>
                 </div>
             </div>
-            <div class="product-card">
-                <div class=><img src="IMAGENES/Arcoíris.PNG" width="300" alt=""><span class="fav-icon">♡</span></div>
+            <div class="product-card" onclick="seleccionarProducto('Arcoíris', 79, 'IMAGENES/Arcoíris.PNG')">
+                <div class="product-img placeholder-card"><img src="IMAGENES/Arcoíris.PNG" width="300" alt=""><span class="fav-icon">♡</span></div>
                 <h4>Arcoíris</h4>
                 <p class="prod-desc">Calidad y comodidad</p>
                 <div class="product-footer">
@@ -319,9 +314,9 @@
                 <div class="badge-discount-hero">HASTA 50% OFF</div>
             </div>
             <div class="products-grid">
-                <div class="product-card">
-                    <div class=>
-                        <span><img src="IMAGENES/rancho.PNG" width="300" alt="" ></span>
+                <div class="product-card" onclick="seleccionarProducto('CALCETINES RANCHO', 45, 'IMAGENES/rancho.PNG')">
+                    <div class="product-img placeholder-card">
+                        <span><img src="IMAGENES/rancho.PNG" width="300" alt=""></span>
                     </div>
                     <h4>CALCETINES RANCHO</h4>
                     <div class="price-box">
@@ -329,8 +324,8 @@
                         <span class="discount-price">Ahora: MXN $45 (50% Dto.)</span>
                     </div>
                 </div>
-                <div class="product-card">
-                    <div class=>
+                <div class="product-card" onclick="seleccionarProducto('CALCETINES URBANOS', 78, 'IMAGENES/CALCETINES URBANOS.PNG')">
+                    <div class="product-img placeholder-card">
                         <span><img src="IMAGENES/CALCETINES URBANOS.PNG" width="300" alt=""></span>
                     </div>
                     <h4>CALCETINES URBANOS</h4>
@@ -339,8 +334,8 @@
                         <span class="discount-price">Ahora: MXN $78 (30% Dto.)</span>
                     </div>
                 </div>
-                <div class="product-card">
-                    <div class=>
+                <div class="product-card" onclick="seleccionarProducto('CALCETINES PATAS DE POLLO', 73, 'IMAGENES/PATITAS.PNG')">
+                    <div class="product-img placeholder-card">
                         <span><img src="IMAGENES/PATITAS.PNG" width="170" alt=""></span>
                     </div>
                     <h4>CALCETINES PATAS DE POLLO</h4>
@@ -349,8 +344,8 @@
                         <span class="discount-price">Ahora: MXN $73 (30% Dto.)</span>
                     </div>
                 </div>
-                <div class="product-card">
-                    <div class=>
+                <div class="product-card" onclick="seleccionarProducto('CALCETINES PINPON', 82, 'IMAGENES/PINPON.PNG')">
+                    <div class="product-img placeholder-card">
                         <span><img src="IMAGENES/PINPON.PNG" width="300" alt=""></span>
                     </div>
                     <h4>CALCETINES PINPON</h4>
@@ -359,6 +354,125 @@
                         <span class="discount-price">Ahora: MXN $82 (30% Dto.)</span>
                     </div>
                 </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- NUEVA VISTA: PAGO (CHECKOUT) REPLICADA DE LA IMAGEN -->
+    <section id="pago" class="view-section">
+        <div class="checkout-container">
+            <div class="checkout-header-top">
+                <small>FINALIZA TU COMPRA</small>
+                <h2>Método de pago</h2>
+                <p>Selecciona cómo quieres realizar tu pago de forma segura.</p>
+            </div>
+
+            <!-- Pasos -->
+            <div class="checkout-steps">
+                <div class="step completed"><span class="step-circle">1</span> Entrega</div>
+                <div class="step-line"></div>
+                <div class="step active"><span class="step-circle">2</span> Pago</div>
+                <div class="step-line"></div>
+                <div class="step"><span class="step-circle">3</span> Confirmación</div>
+            </div>
+
+            <div class="checkout-grid">
+                <!-- Métodos de pago (Izquierda) -->
+                <div class="payment-methods-column">
+                    <div class="payment-section-title">Elige tu forma de pago</div>
+                    <p class="payment-subtitle">Todos los pagos se procesan mediante plataformas seguras.</p>
+
+                    <label class="payment-option selected">
+                        <input type="radio" name="payment" checked>
+                        <div class="payment-info">
+                            <strong>Tarjeta de crédito o débito</strong>
+                            <span>Visa · Mastercard · otras tarjetas participantes</span>
+                        </div>
+                        <div class="payment-icon-placeholder">💳</div>
+                    </label>
+
+                    <label class="payment-option">
+                        <input type="radio" name="payment">
+                        <div class="payment-info">
+                            <strong>PayPal</strong>
+                            <span>Paga con tu cuenta PayPal</span>
+                        </div>
+                        <div class="payment-icon-placeholder">P</div>
+                    </label>
+
+                    <label class="payment-option">
+                        <input type="radio" name="payment">
+                        <div class="payment-info">
+                            <strong>Transferencia bancaria</strong>
+                            <span>Recibe los datos para realizar tu transferencia</span>
+                        </div>
+                        <div class="payment-icon-placeholder">🏛️</div>
+                    </label>
+
+                    <label class="payment-option">
+                        <input type="radio" name="payment">
+                        <div class="payment-info">
+                            <strong>Pago en efectivo</strong>
+                            <span>Consulta las opciones disponibles al finalizar tu pedido</span>
+                        </div>
+                        <div class="payment-icon-placeholder">💵</div>
+                    </label>
+
+                    <div class="secure-badge-box">
+                        ✓ Tu información de pago está protegida y se utiliza de forma segura.
+                    </div>
+                </div>
+
+                <!-- Resumen del pedido (Derecha) -->
+                <div class="order-summary-column">
+                    <div class="summary-card">
+                        <h3>Resumen del pedido</h3>
+                        
+                        <div class="summary-product-row">
+                            <img id="summaryImg" src="IMAGENES/ROSA.PNG" alt="Producto">
+                            <div class="summary-product-details">
+                                <h4 id="summaryTitle">Calcetines corazones</h4>
+                                <small>Rosa · Talla mediana · 1 par</small>
+                                <span class="summary-item-price" id="summaryPriceItem">$89.00</span>
+                            </div>
+                        </div>
+
+                        <hr class="summary-divider">
+
+                        <div class="summary-line-item">
+                            <span>Subtotal</span>
+                            <span id="summarySubtotal">$89.00</span>
+                        </div>
+                        <div class="summary-line-item">
+                            <span>Envío</span>
+                            <span class="free-shipping">Gratis</span>
+                        </div>
+
+                        <hr class="summary-divider">
+
+                        <div class="summary-total-item">
+                            <span>Total</span>
+                            <span id="summaryTotal">$89.00 MXN</span>
+                        </div>
+
+                        <button class="btn-continue-payment" onclick="alert('¡Compra simulada con éxito!')">CONTINUAR CON EL PAGO</button>
+
+                        <p class="terms-text">Al continuar, aceptas nuestros términos y condiciones.</p>
+
+                        <div class="help-section-box">
+                            <small>¿Necesitas ayuda?</small>
+                            <a href="#">Contacta a nuestro equipo de atención</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer inferior estilo imagen -->
+            <div class="checkout-footer-benefits">
+                <div>Envíos a todo México</div>
+                <div>Compra segura</div>
+                <div>Múltiples métodos de pago</div>
+                <div>Atención personalizada</div>
             </div>
         </div>
     </section>

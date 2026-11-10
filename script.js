@@ -26,6 +26,25 @@ function cambiarVista(targetId) {
     window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
+// Función interactiva para seleccionar un producto y llevar al usuario directo al apartado de pago cargando sus datos
+function seleccionarProducto(nombre, precio, imagenUrl) {
+    // Actualizar los elementos visuales del resumen de pago
+    const titleEl = document.getElementById('summaryTitle');
+    const priceEl = document.getElementById('summaryPriceItem');
+    const subtotalEl = document.getElementById('summarySubtotal');
+    const totalEl = document.getElementById('summaryTotal');
+    const imgEl = document.getElementById('summaryImg');
+
+    if (titleEl) titleEl.innerText = nombre;
+    if (priceEl) priceEl.innerText = `$${precio}.00`;
+    if (subtotalEl) subtotalEl.innerText = `$${precio}.00`;
+    if (totalEl) totalEl.innerText = `$${precio}.00 MXN`;
+    if (imgEl && imagenUrl) imgEl.src = imagenUrl;
+
+    // Cambiar dinámicamente a la vista de pago
+    cambiarVista('pago');
+}
+
 document.addEventListener('DOMContentLoaded', () => {
     // Escuchar clics en los enlaces de navegación superior
     const navLinks = document.querySelectorAll('.main-nav .nav-link');
@@ -53,4 +72,15 @@ document.addEventListener('DOMContentLoaded', () => {
             track.scrollBy({ left: -itemWidth, behavior: 'smooth' });
         });
     }
+
+    // Interactividad visual para seleccionar opciones de pago con radio buttons
+    const paymentOptions = document.querySelectorAll('.payment-option');
+    paymentOptions.forEach(option => {
+        option.addEventListener('click', () => {
+            paymentOptions.forEach(opt => opt.classList.remove('selected'));
+            option.classList.add('selected');
+            const radio = option.querySelector('input[type="radio"]');
+            if (radio) radio.checked = true;
+        });
+    });
 });
