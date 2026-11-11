@@ -435,7 +435,7 @@ body {
     cursor: pointer;
 }
 
-/* --- ESTILOS DE LA NUEVA VISTA DE PAGO (CHECKOUT) --- */
+/* --- ESTILOS DE LA VISTA DE PAGO --- */
 .checkout-container {
     background: var(--white);
     border-radius: 20px;

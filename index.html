@@ -23,7 +23,7 @@
             <a href="#" class="nav-link" data-target="tendencia">TENDENCIA</a>
             <a href="#" class="nav-link" data-target="hombres">HOMBRES</a>
             <a href="#" class="nav-link" data-target="mujeres">MUJERES</a>
-            <a href="#" class="nav-link" data-target="kids">KIDS</a>
+            <a href="#" class="nav-link" data-target="kids">NIÑOS</a>
             <a href="#" class="nav-link" data-target="descuentos">DESCUENTOS</a>
         </nav>
         <div class="header-icons">
@@ -66,13 +66,12 @@
         <div class="carousel-container-wrapper">
             <h2>EXPLORA NUESTRAS COLECCIONES</h2>
             <div class="carousel-container">
-                
+                <div class="carousel-track" id="carouselTrack">
                     <div class="carousel-item" onclick="seleccionarProducto('Calcetines Colección 2', 89, 'IMAGENES/C2.PNG')"><span><img src="IMAGENES/C2.PNG" alt=""></span></div>
                     <div class="carousel-item" onclick="seleccionarProducto('Calcetines Diseño 67', 99, 'IMAGENES/67.PNG')"><span><img src="IMAGENES/67.PNG" width="200" alt=""></span></div>
                     <div class="carousel-item" onclick="seleccionarProducto('Calcetas de Pollo', 89, 'IMAGENES/Calcetas de pollo.PNG')"><span><img src="IMAGENES/Calcetas de pollo.PNG" width="200" alt=""></span></div>
                     <div class="carousel-item" onclick="seleccionarProducto('Calcetas Negro Caballero', 79, 'IMAGENES/CAL4.PNG')"><span><img src="IMAGENES/CAL4.PNG" width="200" alt=""></span></div>
                 </div>
-            
             </div>
         </div>
     </section>
@@ -250,7 +249,7 @@
         <div class="category-hero">
             <div class="category-hero-text">
                 <small>KIDS</small>
-                <h2>Calcetines para Kids</h2>
+                <h2>Calcetines para niños</h2>
                 <p>Colores y personajes divertidos para acompañar cada aventura.</p>
             </div>
             <div class="category-hero-banner placeholder-box">Ver ofertas</div>
@@ -358,7 +357,7 @@
         </div>
     </section>
 
-    <!-- NUEVA VISTA: PAGO (CHECKOUT) REPLICADA DE LA IMAGEN -->
+    <!-- VISTA: PAGO (CHECKOUT SIN PAYPAL) -->
     <section id="pago" class="view-section">
         <div class="checkout-container">
             <div class="checkout-header-top">
@@ -377,7 +376,7 @@
             </div>
 
             <div class="checkout-grid">
-                <!-- Métodos de pago (Izquierda) -->
+                <!-- Métodos de pago (Sin PayPal) -->
                 <div class="payment-methods-column">
                     <div class="payment-section-title">Elige tu forma de pago</div>
                     <p class="payment-subtitle">Todos los pagos se procesan mediante plataformas seguras.</p>
@@ -389,15 +388,6 @@
                             <span>Visa · Mastercard · otras tarjetas participantes</span>
                         </div>
                         <div class="payment-icon-placeholder">💳</div>
-                    </label>
-
-                    <label class="payment-option">
-                        <input type="radio" name="payment">
-                        <div class="payment-info">
-                            <strong>PayPal</strong>
-                            <span>Paga con tu cuenta PayPal</span>
-                        </div>
-                        <div class="payment-icon-placeholder">P</div>
                     </label>
 
                     <label class="payment-option">
@@ -423,7 +413,7 @@
                     </div>
                 </div>
 
-                <!-- Resumen del pedido (Derecha) -->
+                <!-- Resumen del pedido -->
                 <div class="order-summary-column">
                     <div class="summary-card">
                         <h3>Resumen del pedido</h3>
@@ -467,7 +457,7 @@
                 </div>
             </div>
 
-            <!-- Footer inferior estilo imagen -->
+            <!-- Footer inferior de beneficios -->
             <div class="checkout-footer-benefits">
                 <div>Envíos a todo México</div>
                 <div>Compra segura</div>
