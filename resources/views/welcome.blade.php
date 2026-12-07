@@ -250,7 +250,7 @@
                         $nombreMayus = strtoupper($product->nombre);
                         if(str_contains($nombreMayus, 'ESTRELLA')) $img = 'ESTRELLAS.PNG';
                         elseif(str_contains($nombreMayus, 'ANIMAL')) $img = 'Animalitos.PNG';
-                        elseif(str_contains($nombreMayus, 'ARCOÍRIS') || str_contains($nombreMayus, 'ARCOIRIS')) $img = 'Arcoíris.PNG';
+                        elseif(str_contains($nombreMayus, 'ARCOÍRIS') || str_contains($nombreMayus, 'ARCOIRIS')) $img = 'Arcoiris.PNG';
                     @endphp
                     <div class="product-card">
                         <div class="product-img placeholder-card" style="display:flex; justify-content:center; align-items:center; height: 260px;">
@@ -281,7 +281,7 @@
                     @php
                         $img = 'rancho.PNG';
                         $nombreMayus = strtoupper($product->nombre);
-                        if(str_contains($nombreMayus, 'URBANO')) $img = 'CALCETINES URBANOS.PNG';
+                        if(str_contains($nombreMayus, 'URBANO')) $img = 'CALCETINES_URBANOS.PNG';
                         elseif(str_contains($nombreMayus, 'POLLO') || str_contains($nombreMayus, 'PATAS')) $img = 'PATITAS.PNG';
                         elseif(str_contains($nombreMayus, 'PINPON')) $img = 'PINPON.PNG';
                     @endphp
