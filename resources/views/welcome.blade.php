@@ -360,50 +360,44 @@
                         ✓ Tu información de pago está protegida y se utiliza de forma segura.
                     </div>
                 </div>
+<!-- Resumen del pedido -->
+<div class="order-summary-column">
+    <div class="summary-card">
+        <h3>Resumen del pedido</h3>
 
-                <!-- Resumen del pedido -->
-                <div class="order-summary-column">
-                    <div class="summary-card">
-                        <h3>Resumen del pedido</h3>
+        <!-- Aquí se pintarán los productos reales del carrito -->
+        <div id="summaryProductsList"></div>
 
-                        <div class="summary-product-row">
-                            <img id="summaryImg" src="IMAGENES/ROSA.PNG" alt="Producto">
-                            <div class="summary-product-details">
-                                <h4 id="summaryTitle">Calcetines corazones</h4>
-                                <small>Rosa · Talla mediana · 1 par</small>
-                                <span class="summary-item-price" id="summaryPriceItem">$89.00</span>
-                            </div>
-                        </div>
+        <hr class="summary-divider">
 
-                        <hr class="summary-divider">
+        <div class="summary-line-item">
+            <span>Subtotal</span>
+            <span id="summarySubtotal">$0.00</span>
+        </div>
+        <div class="summary-line-item">
+            <span>Envío</span>
+            <span class="free-shipping">Gratis</span>
+        </div>
 
-                        <div class="summary-line-item">
-                            <span>Subtotal</span>
-                            <span id="summarySubtotal">$89.00</span>
-                        </div>
-                        <div class="summary-line-item">
-                            <span>Envío</span>
-                            <span class="free-shipping">Gratis</span>
-                        </div>
+        <hr class="summary-divider">
 
-                        <hr class="summary-divider">
+        <div class="summary-total-item">
+            <span>Total</span>
+            <span id="summaryTotal">$0.00 MXN</span>
+        </div>
 
-                        <div class="summary-total-item">
-                            <span>Total</span>
-                            <span id="summaryTotal">$89.00 MXN</span>
-                        </div>
+        <button class="btn-continue-payment" id="btnConfirmPayment" onclick="finalizarCompra()">
+            CONTINUAR CON EL PAGO
+        </button>
 
-                        <button class="btn-continue-payment" onclick="alert('¡Compra simulada con éxito!')">CONTINUAR CON EL PAGO</button>
+        <p class="terms-text">Al continuar, aceptas nuestros términos y condiciones.</p>
 
-                        <p class="terms-text">Al continuar, aceptas nuestros términos y condiciones.</p>
-
-                        <div class="help-section-box">
-                            <small>¿Necesitas ayuda?</small>
-                            <a href="#">Contacta a nuestro equipo de atención</a>
-                        </div>
-                    </div>
-                </div>
-            </div>
+        <div class="help-section-box">
+            <small>¿Necesitas ayuda?</small>
+            <a href="#">Contacta a nuestro equipo de atención</a>
+        </div>
+    </div>
+</div>
 
             <!-- Footer inferior de beneficios -->
             <div class="checkout-footer-benefits">

@@ -162,3 +162,62 @@ function irAlPago() {
     renderizarResumenPago();
     cambiarVista('pago');
 }
+function actualizarResumenPago() {
+    const lista = document.getElementById('checkoutItemsList');
+    const subtotalEl = document.getElementById('summarySubtotal');
+    const totalEl = document.getElementById('summaryTotal');
+    if (!lista || !subtotalEl || !totalEl) return;
+
+    // Usa la variable global de tu carrito o localStorage
+    const carritoActual = typeof cart !== 'undefined'
+        ? cart
+        : JSON.parse(localStorage.getItem('cart') || '[]');
+
+    if (carritoActual.length === 0) {
+        lista.innerHTML = '<p style="color:#777;font-size:0.9rem;margin:12px 0;">Tu carrito está vacío. Agrega calcetines para continuar.</p>';
+        subtotalEl.textContent = '$0.00';
+        totalEl.textContent = '$0.00 MXN';
+        return;
+    }
+
+    let total = 0;
+    lista.innerHTML = carritoActual.map(item => {
+        const cantidad = item.quantity || item.cantidad || 1;
+        const precio = parseFloat(item.price || item.precio || 0);
+        const subtotalItem = precio * cantidad;
+        total += subtotalItem;
+
+        return `
+            <div class="summary-product-row" style="margin-bottom: 12px;">
+                <img src="${item.image || item.imagen || 'IMAGENES/ROSA.PNG'}" alt="${item.name || item.nombre}">
+                <div class="summary-product-details">
+                    <h4>${item.name || item.nombre}</h4>
+                    <small>Cantidad: ${cantidad}</small>
+                    <span class="summary-item-price">$${subtotalItem.toFixed(2)}</span>
+                </div>
+            </div>
+        `;
+    }).join('');
+
+    subtotalEl.textContent = `$${total.toFixed(2)}`;
+    totalEl.textContent = `$${total.toFixed(2)} MXN`;
+}
+
+function finalizarCompra() {
+    const carritoActual = typeof cart !== 'undefined'
+        ? cart
+        : JSON.parse(localStorage.getItem('cart') || '[]');
+
+    if (carritoActual.length === 0) {
+        alert('Tu carrito está vacío. Selecciona al menos un calcetín antes de pagar.');
+        return;
+    }
+
+    alert('¡Compra simulada con éxito!');
+
+    if (typeof cart !== 'undefined') cart.length = 0;
+    localStorage.removeItem('cart');
+    actualizarResumenPago();
+}
+
+document.addEventListener('DOMContentLoaded', actualizarResumenPago);
