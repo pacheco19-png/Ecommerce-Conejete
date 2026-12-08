@@ -18,21 +18,43 @@
                 <small></small>
             </div>
         </div>
+
         <nav class="main-nav">
-            <a href="#" class="nav-link" data-target="inicio">INICIO</a>
-            <a href="#" class="nav-link" data-target="tendencia">TENDENCIA</a>
-            <a href="#" class="nav-link" data-target="hombres">HOMBRES</a>
-            <a href="#" class="nav-link" data-target="mujeres">MUJERES</a>
-            <a href="#" class="nav-link" data-target="kids">NIÑOS</a>
-            <a href="#" class="nav-link" data-target="descuentos">DESCUENTOS</a>
+            <a href="#inicio" class="nav-link active-tab" data-target="inicio" onclick="cambiarVista('inicio'); return false;">INICIO</a>
+            <a href="#tendencia" class="nav-link" data-target="tendencia" onclick="cambiarVista('tendencia'); return false;">TENDENCIA</a>
+            <a href="#hombres" class="nav-link" data-target="hombres" onclick="cambiarVista('hombres'); return false;">HOMBRES</a>
+            <a href="#mujeres" class="nav-link" data-target="mujeres" onclick="cambiarVista('mujeres'); return false;">MUJERES</a>
+            <a href="#kids" class="nav-link" data-target="kids" onclick="cambiarVista('kids'); return false;">NIÑOS</a>
+            <a href="#descuentos" class="nav-link" data-target="descuentos" onclick="cambiarVista('descuentos'); return false;">DESCUENTOS</a>
         </nav>
-        <div class="header-icons">
-            <a href="#">🔍 Búsqueda</a>
-            <a href="#">🛒</a>
+
+        <div class="header-actions">
+            <div class="search-bar-wrapper">
+                <span class="search-icon">🔍</span>
+                <input type="text" id="searchInput" placeholder="Buscar calcetines..." autocomplete="off">
+                <button type="button" id="clearSearchBtn" class="clear-search-btn" title="Limpiar búsqueda" style="display: none;">✕</button>
+            </div>
+
+            <button type="button" class="cart-header-btn" onclick="cambiarVista('pago')" title="Ver carrito">
+                🛒 <span id="cartBadge" class="cart-count-badge"></span>
+            </button>
+
+            <button type="button" class="btn-auth-outline" onclick="abrirModalAuth('login')">Iniciar sesión</button>
+            <button type="button" class="btn-auth-dark" onclick="abrirModalAuth('register')">Registrarse</button>
         </div>
     </header>
 
-    <!-- CONTENIDO DE LAS PESTAÑAS (VIEWS) -->
+    <!-- VISTA DE RESULTADOS DE BÚSQUEDA -->
+    <section id="busqueda-resultados" class="view-section">
+        <div class="section-card-container">
+            <div class="section-header-flex">
+                <h2 class="section-title-large" id="searchResultsTitle">RESULTADOS DE BÚSQUEDA</h2>
+                <button type="button" class="btn-auth-outline" onclick="limpiarBusqueda()">Ver todo</button>
+            </div>
+            <div class="products-grid" id="searchResultsGrid"></div>
+            <p id="noSearchResultsMsg" class="no-results-msg" style="display: none;">No se encontraron calcetines con ese nombre.</p>
+        </div>
+    </section>
 
     <!-- VISTA: INICIO -->
     <section id="inicio" class="view-section active-view">
@@ -45,15 +67,15 @@
 
         <div class="brands-section">
             <div class="brand-card">
-                <div class="brand-img placeholder-box"><img src="IMAGENES/ADIDAS.PNG" width="250" alt=""></div>
+                <div class="brand-img placeholder-box"><img src="IMAGENES/ADIDAS.PNG" width="250" alt="Adidas"></div>
                 <span>Adidas</span>
             </div>
             <div class="brand-card">
-                <div class="brand-img placeholder-box"><img src="IMAGENES/ALO.PNG" width="200" alt=""></div>
+                <div class="brand-img placeholder-box"><img src="IMAGENES/ALO.PNG" width="200" alt="Alo"></div>
                 <span>Alo</span>
             </div>
             <div class="brand-card">
-                <div class="brand-img placeholder-box"><img src="IMAGENES/NIKE.PNG" width="200" alt=""></div>   
+                <div class="brand-img placeholder-box"><img src="IMAGENES/NIKE.PNG" width="200" alt="Nike"></div>   
                 <span>Nike</span>
             </div>
         </div>
@@ -67,10 +89,18 @@
             <h2>EXPLORA NUESTRAS COLECCIONES</h2>
             <div class="carousel-container">
                 <div class="carousel-track" id="carouselTrack">
-                    <div class="carousel-item" onclick="seleccionarProducto('Calcetines Colección 2', 89, 'IMAGENES/C2.PNG')"><span><img src="IMAGENES/C2.PNG" alt=""></span></div>
-                    <div class="carousel-item" onclick="seleccionarProducto('Calcetines Diseño 67', 99, 'IMAGENES/67.PNG')"><span><img src="IMAGENES/67.PNG" width="200" alt=""></span></div>
-                    <div class="carousel-item" onclick="seleccionarProducto('Calcetas de Pollo', 89, 'IMAGENES/Calcetas de pollo.PNG')"><span><img src="IMAGENES/Calcetas de pollo.PNG" width="200" alt=""></span></div>
-                    <div class="carousel-item" onclick="seleccionarProducto('Calcetas Negro Caballero', 79, 'IMAGENES/CAL4.PNG')"><span><img src="IMAGENES/CAL4.PNG" width="200" alt=""></span></div>
+                    <div class="carousel-item" onclick="seleccionarProducto('Calcetines Colección 2', 89, 'IMAGENES/C2.PNG')">
+                        <span><img src="IMAGENES/C2.PNG" alt="Colección 2"></span>
+                    </div>
+                    <div class="carousel-item" onclick="seleccionarProducto('Calcetines Diseño 67', 99, 'IMAGENES/67.PNG')">
+                        <span><img src="IMAGENES/67.PNG" width="200" alt="Diseño 67"></span>
+                    </div>
+                    <div class="carousel-item" onclick="seleccionarProducto('Calcetas de Pollo', 89, 'IMAGENES/Calcetas de pollo.PNG')">
+                        <span><img src="IMAGENES/Calcetas de pollo.PNG" width="200" alt="Calcetas de Pollo"></span>
+                    </div>
+                    <div class="carousel-item" onclick="seleccionarProducto('Calcetas Negro Caballero', 79, 'IMAGENES/CAL4.PNG')">
+                        <span><img src="IMAGENES/CAL4.PNG" width="200" alt="Calcetas Negro Caballero"></span>
+                    </div>
                 </div>
             </div>
         </div>
@@ -81,41 +111,71 @@
         <div class="section-card-container">
             <h2 class="section-title-large">TENDENCIA: LO MÁS BUSCADO</h2>
             <div class="products-grid">
-                <div class="product-card" onclick="seleccionarProducto('CALCETINES SNOOPY', 125, 'IMAGENES/esnupi.PNG')">
-                    <div class="product-img placeholder-card">
-                        <span><img src="IMAGENES/esnupi.PNG" width="350" alt=""></span>
+                <div class="product-card" data-name="FLORIADOPON CALCETINES SNOOPY" data-price="122" data-img="IMAGENES/esnupi.PNG">
+                    <div class="product-img placeholder-card" onclick="seleccionarProducto('FLORIADOPON', 122, 'IMAGENES/esnupi.PNG')">
+                        <span><img src="IMAGENES/esnupi.PNG" alt="Floriadopon"></span>
                         <span class="badge-trending">TRENDING</span>
                     </div>
-                    <h4>CALCETINES SNOOPY</h4>
+                    <h4>FLORIADOPON</h4>
+                    <div class="qty-selector-row">
+                        <button type="button" class="qty-btn" onclick="cambiarCantidadCard(this, -1)">-</button>
+                        <input type="text" class="qty-input" value="1" readonly>
+                        <button type="button" class="qty-btn" onclick="cambiarCantidadCard(this, 1)">+</button>
+                    </div>
                     <div class="product-footer">
-                        <span class="price">MXN $125</span>
+                        <span class="price">MXN $122.00</span>
+                        <button type="button" class="btn-add" onclick="agregarDesdeCard(this)">Agregar</button>
                     </div>
                 </div>
-                <div class="product-card" onclick="seleccionarProducto('CALCETINES COCARDO', 45, 'IMAGENES/waajugiñiaa.PNG')">
-                    <div class="product-img placeholder-card">
-                        <span><img src="IMAGENES/waajugiñiaa.PNG" width="280" alt=""></span>
+
+                <div class="product-card" data-name="DISEÑO CALCETINES DE DISEÑO" data-price="45" data-img="IMAGENES/67.PNG">
+                    <div class="product-img placeholder-card" onclick="seleccionarProducto('DISEÑO', 45, 'IMAGENES/67.PNG')">
+                        <span><img src="IMAGENES/67.PNG" alt="Diseño"></span>
+                        <span class="badge-trending">TRENDING</span>
                     </div>
-                    <h4>CALCETINES COCARDO</h4>
+                    <h4>DISEÑO</h4>
+                    <div class="qty-selector-row">
+                        <button type="button" class="qty-btn" onclick="cambiarCantidadCard(this, -1)">-</button>
+                        <input type="text" class="qty-input" value="1" readonly>
+                        <button type="button" class="qty-btn" onclick="cambiarCantidadCard(this, 1)">+</button>
+                    </div>
                     <div class="product-footer">
-                        <span class="price">MXN $45</span>
+                        <span class="price">MXN $45.00</span>
+                        <button type="button" class="btn-add" onclick="agregarDesdeCard(this)">Agregar</button>
                     </div>
                 </div>
-                <div class="product-card" onclick="seleccionarProducto('CALCETINES SAHUR', 75, 'IMAGENES/monito')">
-                    <div class="product-img placeholder-card">
-                        <span><img src="IMAGENES/monito" width="250" alt=""></span>
+
+                <div class="product-card" data-name="COCARDO CALCETINES COCARDO" data-price="22" data-img="IMAGENES/COCARDO.PNG">
+                    <div class="product-img placeholder-card" onclick="seleccionarProducto('COCARDO', 22, 'IMAGENES/COCARDO.PNG')">
+                        <span><img src="IMAGENES/COCARDO.PNG" alt="Cocardo"></span>
+                        <span class="badge-trending">TRENDING</span>
                     </div>
-                    <h4>CALCETINES SAHUR</h4>
+                    <h4>COCARDO</h4>
+                    <div class="qty-selector-row">
+                        <button type="button" class="qty-btn" onclick="cambiarCantidadCard(this, -1)">-</button>
+                        <input type="text" class="qty-input" value="1" readonly>
+                        <button type="button" class="qty-btn" onclick="cambiarCantidadCard(this, 1)">+</button>
+                    </div>
                     <div class="product-footer">
-                        <span class="price">MXN $75</span>
+                        <span class="price">MXN $22.00</span>
+                        <button type="button" class="btn-add" onclick="agregarDesdeCard(this)">Agregar</button>
                     </div>
                 </div>
-                <div class="product-card" onclick="seleccionarProducto('CALCETINES DE DISEÑO', 25, 'IMAGENES/67.PNG')">
-                    <div class="product-img placeholder-card">
-                        <span><img src="IMAGENES/67.PNG" width="400" alt=""></span>
+
+                <div class="product-card" data-name="SAHUR CALCETINES SAHUR" data-price="235" data-img="IMAGENES/Monito.PNG">
+                    <div class="product-img placeholder-card" onclick="seleccionarProducto('SAHUR', 235, 'IMAGENES/Monito.PNG')">
+                        <span><img src="IMAGENES/Monito.PNG" alt="Sahur"></span>
+                        <span class="badge-trending">TRENDING</span>
                     </div>
-                    <h4>CALCETINES DE DISEÑO</h4>
+                    <h4>SAHUR</h4>
+                    <div class="qty-selector-row">
+                        <button type="button" class="qty-btn" onclick="cambiarCantidadCard(this, -1)">-</button>
+                        <input type="text" class="qty-input" value="1" readonly>
+                        <button type="button" class="qty-btn" onclick="cambiarCantidadCard(this, 1)">+</button>
+                    </div>
                     <div class="product-footer">
-                        <span class="price">MXN $25</span>
+                        <span class="price">MXN $235.00</span>
+                        <button type="button" class="btn-add" onclick="agregarDesdeCard(this)">Agregar</button>
                     </div>
                 </div>
             </div>
@@ -124,60 +184,71 @@
 
     <!-- VISTA: HOMBRES -->
     <section id="hombres" class="view-section">
-        <div class="category-hero">
-            <div class="category-hero-text">
-                <small>HOMBRES</small>
-                <h2>Calcetines para hombre</h2>
-                <p>Diseños cómodos y resistentes para el trabajo, deporte y día a día.</p>
-            </div>
-            <div class="category-hero-banner placeholder-box">Ver ofertas</div>
-        </div>
+        <div class="section-card-container">
+            <h2 class="section-title-large">HOMBRES</h2>
+            <div class="products-grid">
+                <div class="product-card" data-name="AZUL MARINO" data-price="74" data-img="IMAGENES/azules.PNG">
+                    <div class="product-img placeholder-card" onclick="seleccionarProducto('AZUL MARINO', 74, 'IMAGENES/azules.PNG')">
+                        <img src="IMAGENES/azules.PNG" alt="Azul Marino">
+                    </div>
+                    <h4>AZUL MARINO</h4>
+                    <div class="qty-selector-row">
+                        <button type="button" class="qty-btn" onclick="cambiarCantidadCard(this, -1)">-</button>
+                        <input type="text" class="qty-input" value="1" readonly>
+                        <button type="button" class="qty-btn" onclick="cambiarCantidadCard(this, 1)">+</button>
+                    </div>
+                    <div class="product-footer">
+                        <span class="price">MXN $74.00</span>
+                        <button type="button" class="btn-add" onclick="agregarDesdeCard(this)">Agregar</button>
+                    </div>
+                </div>
 
-        <div class="filter-bar">
-            <span>Comprar por categoría</span>
-            <div class="filter-buttons">
-                <button class="filter-btn active">Todos</button>
-                <button class="filter-btn">Casuales</button>
-                <button class="filter-btn">Deportivos</button>
-                <button class="filter-btn">Estampados</button>
-            </div>
-        </div>
+                <div class="product-card" data-name="RAYAS DEPORTIVAS" data-price="56" data-img="IMAGENES/CAL4.PNG">
+                    <div class="product-img placeholder-card" onclick="seleccionarProducto('RAYAS DEPORTIVAS', 56, 'IMAGENES/CAL4.PNG')">
+                        <img src="IMAGENES/CAL4.PNG" alt="Rayas Deportivas">
+                    </div>
+                    <h4>RAYAS DEPORTIVAS</h4>
+                    <div class="qty-selector-row">
+                        <button type="button" class="qty-btn" onclick="cambiarCantidadCard(this, -1)">-</button>
+                        <input type="text" class="qty-input" value="1" readonly>
+                        <button type="button" class="qty-btn" onclick="cambiarCantidadCard(this, 1)">+</button>
+                    </div>
+                    <div class="product-footer">
+                        <span class="price">MXN $56.00</span>
+                        <button type="button" class="btn-add" onclick="agregarDesdeCard(this)">Agregar</button>
+                    </div>
+                </div>
 
-        <div class="products-grid">
-            <div class="product-card" onclick="seleccionarProducto('Negros clásicos', 79, 'IMAGENES/ADIDAS.PNG')">
-                <div class="product-img placeholder-card"><img src="IMAGENES/ADIDAS.PNG" width="290" alt=""><span class="fav-icon">♡</span></div>
-                <h4>Negros clásicos</h4>
-                <p class="prod-desc">Calidad y comodidad</p>
-                <div class="product-footer">
-                    <span class="price">$79</span>
-                    <button class="btn-add">Agregar</button>
+                <div class="product-card" data-name="GRIS CASUAL" data-price="42" data-img="IMAGENES/CAL5.PNG">
+                    <div class="product-img placeholder-card" onclick="seleccionarProducto('GRIS CASUAL', 42, 'IMAGENES/CAL5.PNG')">
+                        <img src="IMAGENES/CAL5.PNG" alt="Gris Casual">
+                    </div>
+                    <h4>GRIS CASUAL</h4>
+                    <div class="qty-selector-row">
+                        <button type="button" class="qty-btn" onclick="cambiarCantidadCard(this, -1)">-</button>
+                        <input type="text" class="qty-input" value="1" readonly>
+                        <button type="button" class="qty-btn" onclick="cambiarCantidadCard(this, 1)">+</button>
+                    </div>
+                    <div class="product-footer">
+                        <span class="price">MXN $42.00</span>
+                        <button type="button" class="btn-add" onclick="agregarDesdeCard(this)">Agregar</button>
+                    </div>
                 </div>
-            </div>
-            <div class="product-card" onclick="seleccionarProducto('Rayas deportivas', 89, 'IMAGENES/CAL4.PNG')">
-                <div class="product-img placeholder-card"><img src="IMAGENES/CAL4.PNG" width="290" alt=""><span class="fav-icon">♡</span></div>
-                <h4>Rayas deportivas</h4>
-                <p class="prod-desc">Calidad y comodidad</p>
-                <div class="product-footer">
-                    <span class="price">$89</span>
-                    <button class="btn-add">Agregar</button>
-                </div>
-            </div>
-            <div class="product-card" onclick="seleccionarProducto('Gris casual', 79, 'IMAGENES/CAL5.PNG')">
-                <div class="product-img placeholder-card"><img src="IMAGENES/CAL5.PNG" width="290" alt=""><span class="fav-icon">♡</span></div>
-                <h4>Gris casual</h4>
-                <p class="prod-desc">Calidad y comodidad</p>
-                <div class="product-footer">
-                    <span class="price">$79</span>
-                    <button class="btn-add">Agregar</button>
-                </div>
-            </div>
-            <div class="product-card" onclick="seleccionarProducto('Azul marino', 89, 'IMAGENES/azules.PNG')">
-                <div class="product-img placeholder-card"><img src="IMAGENES/azules.PNG" width="200" alt=""><span class="fav-icon">♡</span></div>
-                <h4>Azul marino</h4>
-                <p class="prod-desc">Calidad y comodidad</p>
-                <div class="product-footer">
-                    <span class="price">$89</span>
-                    <button class="btn-add">Agregar</button>
+
+                <div class="product-card" data-name="NEGROS CLASICOS" data-price="101" data-img="IMAGENES/ADIDAS.PNG">
+                    <div class="product-img placeholder-card" onclick="seleccionarProducto('NEGROS CLASICOS', 101, 'IMAGENES/ADIDAS.PNG')">
+                        <img src="IMAGENES/ADIDAS.PNG" alt="Negros Clásicos">
+                    </div>
+                    <h4>NEGROS CLASICOS</h4>
+                    <div class="qty-selector-row">
+                        <button type="button" class="qty-btn" onclick="cambiarCantidadCard(this, -1)">-</button>
+                        <input type="text" class="qty-input" value="1" readonly>
+                        <button type="button" class="qty-btn" onclick="cambiarCantidadCard(this, 1)">+</button>
+                    </div>
+                    <div class="product-footer">
+                        <span class="price">MXN $101.00</span>
+                        <button type="button" class="btn-add" onclick="agregarDesdeCard(this)">Agregar</button>
+                    </div>
                 </div>
             </div>
         </div>
@@ -185,60 +256,71 @@
 
     <!-- VISTA: MUJERES -->
     <section id="mujeres" class="view-section">
-        <div class="category-hero">
-            <div class="category-hero-text">
-                <small>MUJER</small>
-                <h2>Calcetines para mujer</h2>
-                <p>Diseños que combinan comodidad, estilo y variedad para cada ocasión.</p>
-            </div>
-            <div class="category-hero-banner placeholder-box">Ver ofertas</div>
-        </div>
+        <div class="section-card-container">
+            <h2 class="section-title-large">MUJERES</h2>
+            <div class="products-grid">
+                <div class="product-card" data-name="CORAZONES ROSAS" data-price="36" data-img="IMAGENES/ROSA.PNG">
+                    <div class="product-img placeholder-card" onclick="seleccionarProducto('CORAZONES ROSAS', 36, 'IMAGENES/ROSA.PNG')">
+                        <img src="IMAGENES/ROSA.PNG" alt="Corazones Rosas">
+                    </div>
+                    <h4>CORAZONES ROSAS</h4>
+                    <div class="qty-selector-row">
+                        <button type="button" class="qty-btn" onclick="cambiarCantidadCard(this, -1)">-</button>
+                        <input type="text" class="qty-input" value="1" readonly>
+                        <button type="button" class="qty-btn" onclick="cambiarCantidadCard(this, 1)">+</button>
+                    </div>
+                    <div class="product-footer">
+                        <span class="price">MXN $36.00</span>
+                        <button type="button" class="btn-add" onclick="agregarDesdeCard(this)">Agregar</button>
+                    </div>
+                </div>
 
-        <div class="filter-bar">
-            <span>Comprar por categoría</span>
-            <div class="filter-buttons">
-                <button class="filter-btn active">Todos</button>
-                <button class="filter-btn">Casuales</button>
-                <button class="filter-btn">Deportivos</button>
-                <button class="filter-btn">Estampados</button>
-            </div>
-        </div>
+                <div class="product-card" data-name="RAYAS CLASICAS" data-price="39" data-img="IMAGENES/rayas.PNG">
+                    <div class="product-img placeholder-card" onclick="seleccionarProducto('RAYAS CLASICAS', 39, 'IMAGENES/rayas.PNG')">
+                        <img src="IMAGENES/rayas.PNG" alt="Rayas Clásicas">
+                    </div>
+                    <h4>RAYAS CLASICAS</h4>
+                    <div class="qty-selector-row">
+                        <button type="button" class="qty-btn" onclick="cambiarCantidadCard(this, -1)">-</button>
+                        <input type="text" class="qty-input" value="1" readonly>
+                        <button type="button" class="qty-btn" onclick="cambiarCantidadCard(this, 1)">+</button>
+                    </div>
+                    <div class="product-footer">
+                        <span class="price">MXN $39.00</span>
+                        <button type="button" class="btn-add" onclick="agregarDesdeCard(this)">Agregar</button>
+                    </div>
+                </div>
 
-        <div class="products-grid">
-            <div class="product-card" onclick="seleccionarProducto('Corazones rosa', 89, 'IMAGENES/ROSA.PNG')">
-                <div class="product-img placeholder-card"><img src="IMAGENES/ROSA.PNG" width="200" alt=""><span class="fav-icon">♡</span></div>
-                <h4>Corazones rosa</h4>
-                <p class="prod-desc">Calidad y comodidad</p>
-                <div class="product-footer">
-                    <span class="price">$89</span>
-                    <button class="btn-add">Agregar</button>
+                <div class="product-card" data-name="CLASICOS BLANCOS" data-price="125" data-img="IMAGENES/BLANCOS.PNG">
+                    <div class="product-img placeholder-card" onclick="seleccionarProducto('CLASICOS BLANCOS', 125, 'IMAGENES/BLANCOS.PNG')">
+                        <img src="IMAGENES/BLANCOS.PNG" alt="Clásicos Blancos">
+                    </div>
+                    <h4>CLASICOS BLANCOS</h4>
+                    <div class="qty-selector-row">
+                        <button type="button" class="qty-btn" onclick="cambiarCantidadCard(this, -1)">-</button>
+                        <input type="text" class="qty-input" value="1" readonly>
+                        <button type="button" class="qty-btn" onclick="cambiarCantidadCard(this, 1)">+</button>
+                    </div>
+                    <div class="product-footer">
+                        <span class="price">MXN $125.00</span>
+                        <button type="button" class="btn-add" onclick="agregarDesdeCard(this)">Agregar</button>
+                    </div>
                 </div>
-            </div>
-            <div class="product-card" onclick="seleccionarProducto('Flores lila', 99, 'IMAGENES/LILA.PNG')">
-                <div class="product-img placeholder-card"><img src="IMAGENES/LILA.PNG" width="300" alt=""><span class="fav-icon">♡</span></div>
-                <h4>Flores lila</h4>
-                <p class="prod-desc">Calidad y comodidad</p>
-                <div class="product-footer">
-                    <span class="price">$99</span>
-                    <button class="btn-add">Agregar</button>
-                </div>
-            </div>
-            <div class="product-card" onclick="seleccionarProducto('Rayas clásicas', 79, 'IMAGENES/rayas.PNG')">
-                <div class="product-img placeholder-card"><img src="IMAGENES/rayas.PNG" width="240" alt=""><span class="fav-icon">♡</span></div>
-                <h4>Rayas clásicas</h4>
-                <p class="prod-desc">Calidad y comodidad</p>
-                <div class="product-footer">
-                    <span class="price">$79</span>
-                    <button class="btn-add">Agregar</button>
-                </div>
-            </div>
-            <div class="product-card" onclick="seleccionarProducto('Básicos blancos', 69, 'IMAGENES/BLANCOS.PNG')">
-                <div class="product-img placeholder-card"><img src="IMAGENES/BLANCOS.PNG" width="300" alt=""><span class="fav-icon">♡</span></div>
-                <h4>Básicos blancos</h4>
-                <p class="prod-desc">Calidad y comodidad</p>
-                <div class="product-footer">
-                    <span class="price">$69</span>
-                    <button class="btn-add">Agregar</button>
+
+                <div class="product-card" data-name="FLORES LILAS" data-price="65" data-img="IMAGENES/LILA.PNG">
+                    <div class="product-img placeholder-card" onclick="seleccionarProducto('FLORES LILAS', 65, 'IMAGENES/LILA.PNG')">
+                        <img src="IMAGENES/LILA.PNG" alt="Flores Lilas">
+                    </div>
+                    <h4>FLORES LILAS</h4>
+                    <div class="qty-selector-row">
+                        <button type="button" class="qty-btn" onclick="cambiarCantidadCard(this, -1)">-</button>
+                        <input type="text" class="qty-input" value="1" readonly>
+                        <button type="button" class="qty-btn" onclick="cambiarCantidadCard(this, 1)">+</button>
+                    </div>
+                    <div class="product-footer">
+                        <span class="price">MXN $65.00</span>
+                        <button type="button" class="btn-add" onclick="agregarDesdeCard(this)">Agregar</button>
+                    </div>
                 </div>
             </div>
         </div>
@@ -246,60 +328,71 @@
 
     <!-- VISTA: KIDS -->
     <section id="kids" class="view-section">
-        <div class="category-hero">
-            <div class="category-hero-text">
-                <small>KIDS</small>
-                <h2>Calcetines para niños</h2>
-                <p>Colores y personajes divertidos para acompañar cada aventura.</p>
-            </div>
-            <div class="category-hero-banner placeholder-box">Ver ofertas</div>
-        </div>
+        <div class="section-card-container">
+            <h2 class="section-title-large">NIÑOS</h2>
+            <div class="products-grid">
+                <div class="product-card" data-name="DINOSAURIOS" data-price="76" data-img="IMAGENES/DINO.PNG">
+                    <div class="product-img placeholder-card" onclick="seleccionarProducto('DINOSAURIOS', 76, 'IMAGENES/DINO.PNG')">
+                        <img src="IMAGENES/DINO.PNG" alt="Dinosaurios">
+                    </div>
+                    <h4>DINOSAURIOS</h4>
+                    <div class="qty-selector-row">
+                        <button type="button" class="qty-btn" onclick="cambiarCantidadCard(this, -1)">-</button>
+                        <input type="text" class="qty-input" value="1" readonly>
+                        <button type="button" class="qty-btn" onclick="cambiarCantidadCard(this, 1)">+</button>
+                    </div>
+                    <div class="product-footer">
+                        <span class="price">MXN $76.00</span>
+                        <button type="button" class="btn-add" onclick="agregarDesdeCard(this)">Agregar</button>
+                    </div>
+                </div>
 
-        <div class="filter-bar">
-            <span>Comprar por categoría</span>
-            <div class="filter-buttons">
-                <button class="filter-btn active">Todos</button>
-                <button class="filter-btn">Casuales</button>
-                <button class="filter-btn">Deportivos</button>
-                <button class="filter-btn">Estampados</button>
-            </div>
-        </div>
+                <div class="product-card" data-name="ESTRELLAS" data-price="89" data-img="IMAGENES/ESTRELLAS.PNG">
+                    <div class="product-img placeholder-card" onclick="seleccionarProducto('ESTRELLAS', 89, 'IMAGENES/ESTRELLAS.PNG')">
+                        <img src="IMAGENES/ESTRELLAS.PNG" alt="Estrellas">
+                    </div>
+                    <h4>ESTRELLAS</h4>
+                    <div class="qty-selector-row">
+                        <button type="button" class="qty-btn" onclick="cambiarCantidadCard(this, -1)">-</button>
+                        <input type="text" class="qty-input" value="1" readonly>
+                        <button type="button" class="qty-btn" onclick="cambiarCantidadCard(this, 1)">+</button>
+                    </div>
+                    <div class="product-footer">
+                        <span class="price">MXN $89.00</span>
+                        <button type="button" class="btn-add" onclick="agregarDesdeCard(this)">Agregar</button>
+                    </div>
+                </div>
 
-        <div class="products-grid">
-            <div class="product-card" onclick="seleccionarProducto('Dinosaurios', 79, 'IMAGENES/DINO.PNG')">
-                <div class="product-img placeholder-card"><img src="IMAGENES/DINO.PNG" width="200" alt=""><span class="fav-icon">♡</span></div>
-                <h4>Dinosaurios</h4>
-                <p class="prod-desc">Calidad y comodidad</p>
-                <div class="product-footer">
-                    <span class="price">$79</span>
-                    <button class="btn-add">Agregar</button>
+                <div class="product-card" data-name="ARCOIRIS" data-price="45" data-img="IMAGENES/Arcoíris.PNG">
+                    <div class="product-img placeholder-card" onclick="seleccionarProducto('ARCOIRIS', 45, 'IMAGENES/Arcoíris.PNG')">
+                        <img src="IMAGENES/Arcoíris.PNG" alt="Arcoíris">
+                    </div>
+                    <h4>ARCOIRIS</h4>
+                    <div class="qty-selector-row">
+                        <button type="button" class="qty-btn" onclick="cambiarCantidadCard(this, -1)">-</button>
+                        <input type="text" class="qty-input" value="1" readonly>
+                        <button type="button" class="qty-btn" onclick="cambiarCantidadCard(this, 1)">+</button>
+                    </div>
+                    <div class="product-footer">
+                        <span class="price">MXN $45.00</span>
+                        <button type="button" class="btn-add" onclick="agregarDesdeCard(this)">Agregar</button>
+                    </div>
                 </div>
-            </div>
-            <div class="product-card" onclick="seleccionarProducto('Estrellas', 69, 'IMAGENES/ESTRELLAS.PNG')">
-                <div class="product-img placeholder-card"><img src="IMAGENES/ESTRELLAS.PNG" width="310" alt=""><span class="fav-icon">♡</span></div>
-                <h4>Estrellas</h4>
-                <p class="prod-desc">Calidad y comodidad</p>
-                <div class="product-footer">
-                    <span class="price">$69</span>
-                    <button class="btn-add">Agregar</button>
-                </div>
-            </div>
-            <div class="product-card" onclick="seleccionarProducto('Animalitos', 89, 'IMAGENES/Animalitos.PNG')">
-                <div class="product-img placeholder-card"><img src="IMAGENES/Animalitos.PNG" width="200" alt=""><span class="fav-icon">♡</span></div>
-                <h4>Animalitos</h4>
-                <p class="prod-desc">Calidad y comodidad</p>
-                <div class="product-footer">
-                    <span class="price">$89</span>
-                    <button class="btn-add">Agregar</button>
-                </div>
-            </div>
-            <div class="product-card" onclick="seleccionarProducto('Arcoíris', 79, 'IMAGENES/Arcoíris.PNG')">
-                <div class="product-img placeholder-card"><img src="IMAGENES/Arcoíris.PNG" width="300" alt=""><span class="fav-icon">♡</span></div>
-                <h4>Arcoíris</h4>
-                <p class="prod-desc">Calidad y comodidad</p>
-                <div class="product-footer">
-                    <span class="price">$79</span>
-                    <button class="btn-add">Agregar</button>
+
+                <div class="product-card" data-name="ANIMALITOS" data-price="45" data-img="IMAGENES/Animalitos.PNG">
+                    <div class="product-img placeholder-card" onclick="seleccionarProducto('ANIMALITOS', 45, 'IMAGENES/Animalitos.PNG')">
+                        <img src="IMAGENES/Animalitos.PNG" alt="Animalitos">
+                    </div>
+                    <h4>ANIMALITOS</h4>
+                    <div class="qty-selector-row">
+                        <button type="button" class="qty-btn" onclick="cambiarCantidadCard(this, -1)">-</button>
+                        <input type="text" class="qty-input" value="1" readonly>
+                        <button type="button" class="qty-btn" onclick="cambiarCantidadCard(this, 1)">+</button>
+                    </div>
+                    <div class="product-footer">
+                        <span class="price">MXN $45.00</span>
+                        <button type="button" class="btn-add" onclick="agregarDesdeCard(this)">Agregar</button>
+                    </div>
                 </div>
             </div>
         </div>
@@ -313,44 +406,83 @@
                 <div class="badge-discount-hero">HASTA 50% OFF</div>
             </div>
             <div class="products-grid">
-                <div class="product-card" onclick="seleccionarProducto('CALCETINES RANCHO', 45, 'IMAGENES/rancho.PNG')">
-                    <div class="product-img placeholder-card">
-                        <span><img src="IMAGENES/rancho.PNG" width="300" alt=""></span>
+                <div class="product-card" data-name="CALCETINES RANCHO" data-price="45" data-img="IMAGENES/rancho.PNG">
+                    <div class="product-img placeholder-card" onclick="seleccionarProducto('CALCETINES RANCHO', 45, 'IMAGENES/rancho.PNG')">
+                        <span><img src="IMAGENES/rancho.PNG" alt="Calcetines Rancho"></span>
                     </div>
                     <h4>CALCETINES RANCHO</h4>
                     <div class="price-box">
                         <span class="old-price">Antes: MXN $90</span>
                         <span class="discount-price">Ahora: MXN $45 (50% Dto.)</span>
                     </div>
+                    <div class="qty-selector-row" style="margin-top: 10px;">
+                        <button type="button" class="qty-btn" onclick="cambiarCantidadCard(this, -1)">-</button>
+                        <input type="text" class="qty-input" value="1" readonly>
+                        <button type="button" class="qty-btn" onclick="cambiarCantidadCard(this, 1)">+</button>
+                    </div>
+                    <div class="product-footer">
+                        <span></span>
+                        <button type="button" class="btn-add" onclick="agregarDesdeCard(this)">Agregar</button>
+                    </div>
                 </div>
-                <div class="product-card" onclick="seleccionarProducto('CALCETINES URBANOS', 78, 'IMAGENES/CALCETINES URBANOS.PNG')">
-                    <div class="product-img placeholder-card">
-                        <span><img src="IMAGENES/CALCETINES URBANOS.PNG" width="300" alt=""></span>
+
+                <div class="product-card" data-name="CALCETINES URBANOS" data-price="78" data-img="IMAGENES/CALCETINES URBANOS.PNG">
+                    <div class="product-img placeholder-card" onclick="seleccionarProducto('CALCETINES URBANOS', 78, 'IMAGENES/CALCETINES URBANOS.PNG')">
+                        <span><img src="IMAGENES/CALCETINES URBANOS.PNG" alt="Calcetines Urbanos"></span>
                     </div>
                     <h4>CALCETINES URBANOS</h4>
                     <div class="price-box">
                         <span class="old-price">Antes: MXN $132</span>
                         <span class="discount-price">Ahora: MXN $78 (30% Dto.)</span>
                     </div>
+                    <div class="qty-selector-row" style="margin-top: 10px;">
+                        <button type="button" class="qty-btn" onclick="cambiarCantidadCard(this, -1)">-</button>
+                        <input type="text" class="qty-input" value="1" readonly>
+                        <button type="button" class="qty-btn" onclick="cambiarCantidadCard(this, 1)">+</button>
+                    </div>
+                    <div class="product-footer">
+                        <span></span>
+                        <button type="button" class="btn-add" onclick="agregarDesdeCard(this)">Agregar</button>
+                    </div>
                 </div>
-                <div class="product-card" onclick="seleccionarProducto('CALCETINES PATAS DE POLLO', 73, 'IMAGENES/PATITAS.PNG')">
-                    <div class="product-img placeholder-card">
-                        <span><img src="IMAGENES/PATITAS.PNG" width="170" alt=""></span>
+
+                <div class="product-card" data-name="CALCETINES PATAS DE POLLO" data-price="73" data-img="IMAGENES/PATITAS.PNG">
+                    <div class="product-img placeholder-card" onclick="seleccionarProducto('CALCETINES PATAS DE POLLO', 73, 'IMAGENES/PATITAS.PNG')">
+                        <span><img src="IMAGENES/PATITAS.PNG" alt="Calcetines Patas de Pollo"></span>
                     </div>
                     <h4>CALCETINES PATAS DE POLLO</h4>
                     <div class="price-box">
                         <span class="old-price">Antes: MXN $125</span>
                         <span class="discount-price">Ahora: MXN $73 (30% Dto.)</span>
                     </div>
+                    <div class="qty-selector-row" style="margin-top: 10px;">
+                        <button type="button" class="qty-btn" onclick="cambiarCantidadCard(this, -1)">-</button>
+                        <input type="text" class="qty-input" value="1" readonly>
+                        <button type="button" class="qty-btn" onclick="cambiarCantidadCard(this, 1)">+</button>
+                    </div>
+                    <div class="product-footer">
+                        <span></span>
+                        <button type="button" class="btn-add" onclick="agregarDesdeCard(this)">Agregar</button>
+                    </div>
                 </div>
-                <div class="product-card" onclick="seleccionarProducto('CALCETINES PINPON', 82, 'IMAGENES/PINPON.PNG')">
-                    <div class="product-img placeholder-card">
-                        <span><img src="IMAGENES/PINPON.PNG" width="300" alt=""></span>
+
+                <div class="product-card" data-name="CALCETINES PINPON" data-price="82" data-img="IMAGENES/PINPON.PNG">
+                    <div class="product-img placeholder-card" onclick="seleccionarProducto('CALCETINES PINPON', 82, 'IMAGENES/PINPON.PNG')">
+                        <span><img src="IMAGENES/PINPON.PNG" alt="Calcetines Pinpon"></span>
                     </div>
                     <h4>CALCETINES PINPON</h4>
                     <div class="price-box">
                         <span class="old-price">Antes: MXN $299</span>
                         <span class="discount-price">Ahora: MXN $82 (30% Dto.)</span>
+                    </div>
+                    <div class="qty-selector-row" style="margin-top: 10px;">
+                        <button type="button" class="qty-btn" onclick="cambiarCantidadCard(this, -1)">-</button>
+                        <input type="text" class="qty-input" value="1" readonly>
+                        <button type="button" class="qty-btn" onclick="cambiarCantidadCard(this, 1)">+</button>
+                    </div>
+                    <div class="product-footer">
+                        <span></span>
+                        <button type="button" class="btn-add" onclick="agregarDesdeCard(this)">Agregar</button>
                     </div>
                 </div>
             </div>
@@ -417,13 +549,15 @@
                 <div class="order-summary-column">
                     <div class="summary-card">
                         <h3>Resumen del pedido</h3>
-                        
-                        <div class="summary-product-row">
-                            <img id="summaryImg" src="IMAGENES/ROSA.PNG" alt="Producto">
-                            <div class="summary-product-details">
-                                <h4 id="summaryTitle">Calcetines corazones</h4>
-                                <small>Rosa · Talla mediana · 1 par</small>
-                                <span class="summary-item-price" id="summaryPriceItem">$89.00</span>
+
+                        <div id="cartItemsContainer">
+                            <div class="summary-product-row">
+                                <img id="summaryImg" src="IMAGENES/ROSA.PNG" alt="Producto">
+                                <div class="summary-product-details">
+                                    <h4 id="summaryTitle">Calcetines corazones</h4>
+                                    <small>Rosa · Talla mediana · 1 par</small>
+                                    <span class="summary-item-price" id="summaryPriceItem">$89.00</span>
+                                </div>
                             </div>
                         </div>
 
@@ -445,13 +579,13 @@
                             <span id="summaryTotal">$89.00 MXN</span>
                         </div>
 
-                        <button class="btn-continue-payment" onclick="alert('¡Compra simulada con éxito!')">CONTINUAR CON EL PAGO</button>
+                        <button class="btn-continue-payment" onclick="finalizarCompra()">CONTINUAR CON EL PAGO</button>
 
                         <p class="terms-text">Al continuar, aceptas nuestros términos y condiciones.</p>
 
                         <div class="help-section-box">
                             <small>¿Necesitas ayuda?</small>
-                            <a href="#">Contacta a nuestro equipo de atención</a>
+                            <a href="#soporte-tecnico" onclick="cambiarVista('soporte-tecnico'); return false;">Contacta a nuestro equipo de atención</a>
                         </div>
                     </div>
                 </div>
@@ -466,6 +600,63 @@
             </div>
         </div>
     </section>
+
+    <!-- VISTA: SOPORTE TÉCNICO -->
+    <section id="soporte-tecnico" class="view-section">
+        <div class="support-card-box">
+            <div class="support-top-row">
+                <div class="support-left-col">
+                    <span class="support-kicker">ESTAMOS PARA AYUDARTE</span>
+                    <h2 class="support-main-heading">¿ EN QUE PODEMOS AYUDARTE HOY?</h2>
+                </div>
+                <div class="support-right-logo">
+                    <img src="IMAGENES/LogoEmpresa.png" alt="Conejete Global" width="175">
+                </div>
+            </div>
+
+            <div class="support-body-block">
+                <h3>¿TIENES ALGUN PROBLEMA ?</h3>
+                <p>Nuestro equipo esta listo para ayudarte .Escribemos y responderemos pronto</p>
+            </div>
+
+            <div class="support-contact-block">
+                <h4>Correo de soporte:</h4>
+                <a href="mailto:conejeteayuda@gmail.com">conejeteayuda@gmail.com</a>
+            </div>
+
+            <div class="support-schedule-block">
+                <h4>horarios de atencion:</h4>
+                <p>lunes a viernes de 9:00 AM a 18:00 PM</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- MODAL INICIAR SESIÓN / REGISTRARSE -->
+    <div id="authModal" class="modal-overlay" style="display: none;">
+        <div class="modal-box">
+            <button type="button" class="modal-close" onclick="cerrarModalAuth()">✕</button>
+            <h3 id="modalAuthTitle">Iniciar sesión</h3>
+            <p id="modalAuthSubtitle" class="modal-subtitle">Ingresa tus datos para continuar en Conejete Global.</p>
+            <form id="authForm" onsubmit="procesarAuth(event)">
+                <div class="form-group" id="nameFieldGroup" style="display: none;">
+                    <label>Nombre completo</label>
+                    <input type="text" id="authName" placeholder="Tu nombre">
+                </div>
+                <div class="form-group">
+                    <label>Correo electrónico</label>
+                    <input type="email" id="authEmail" required placeholder="correo@ejemplo.com">
+                </div>
+                <div class="form-group">
+                    <label>Contraseña</label>
+                    <input type="password" id="authPassword" required placeholder="••••••••">
+                </div>
+                <button type="submit" class="btn-continue-payment" id="modalAuthSubmitBtn">ENTRAR</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Notificación flotante al agregar al carrito -->
+    <div id="toastNotification" class="toast-notification">Producto añadido al carrito</div>
 
     <!-- Enlace al archivo JavaScript -->
     <script src="script.js"></script>
