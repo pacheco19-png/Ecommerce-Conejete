@@ -500,11 +500,11 @@
 
             <!-- Pasos -->
             <div class="checkout-steps">
-                <div class="step completed"><span class="step-circle">1</span> Entrega</div>
+                <div class="step completed"><span class="step-circle">1</span> Pago</div>
                 <div class="step-line"></div>
-                <div class="step active"><span class="step-circle">2</span> Pago</div>
+                <div class="step active"><span class="step-circle">2</span> Confirmacion</div>
                 <div class="step-line"></div>
-                <div class="step"><span class="step-circle">3</span> Confirmación</div>
+                <div class="step"><span class="step-circle">3</span> Entrega</div>
             </div>
 
             <div class="checkout-grid">
@@ -551,21 +551,14 @@
                         <h3>Resumen del pedido</h3>
 
                         <div id="cartItemsContainer">
-                            <div class="summary-product-row">
-                                <img id="summaryImg" src="IMAGENES/ROSA.PNG" alt="Producto">
-                                <div class="summary-product-details">
-                                    <h4 id="summaryTitle">Calcetines corazones</h4>
-                                    <small>Rosa · Talla mediana · 1 par</small>
-                                    <span class="summary-item-price" id="summaryPriceItem">$89.00</span>
-                                </div>
-                            </div>
+                            <p class="empty-cart-text">No tienes calcetas en tu carrito.</p>
                         </div>
 
                         <hr class="summary-divider">
 
                         <div class="summary-line-item">
                             <span>Subtotal</span>
-                            <span id="summarySubtotal">$89.00</span>
+                            <span id="summarySubtotal">$0.00</span>
                         </div>
                         <div class="summary-line-item">
                             <span>Envío</span>
@@ -576,7 +569,7 @@
 
                         <div class="summary-total-item">
                             <span>Total</span>
-                            <span id="summaryTotal">$89.00 MXN</span>
+                            <span id="summaryTotal">$0.00 MXN</span>
                         </div>
 
                         <button class="btn-continue-payment" onclick="finalizarCompra()">CONTINUAR CON EL PAGO</button>

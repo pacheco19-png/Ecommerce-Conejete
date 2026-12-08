@@ -130,18 +130,9 @@ function renderizarCarrito() {
     if (!container) return;
 
     if (carrito.length === 0) {
-        container.innerHTML = `
-            <div class="summary-product-row">
-                <img id="summaryImg" src="IMAGENES/ROSA.PNG" alt="Producto">
-                <div class="summary-product-details">
-                    <h4 id="summaryTitle">Calcetines corazones</h4>
-                    <small>Rosa · Talla mediana · 1 par</small>
-                    <span class="summary-item-price" id="summaryPriceItem">$89.00</span>
-                </div>
-            </div>
-        `;
-        if (subtotalEl) subtotalEl.innerText = '$89.00';
-        if (totalEl) totalEl.innerText = '$89.00 MXN';
+        container.innerHTML = `<p class="empty-cart-text">No tienes calcetas en tu carrito.</p>`;
+        if (subtotalEl) subtotalEl.innerText = '$0.00';
+        if (totalEl) totalEl.innerText = '$0.00 MXN';
         return;
     }
 
